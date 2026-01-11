@@ -1,8 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ETH Wallet App with Telegram Authentication
+
+A modern Ethereum wallet web application that allows users to sign up and sign in using Telegram, and manage their ETH wallet with balance viewing and transaction capabilities.
+
+## Features
+
+- 🔐 **Telegram Authentication**: Sign up and sign in using your Telegram account
+- 💰 **Ethereum Wallet Integration**: Connect your MetaMask or other Web3 wallet
+- 💵 **Balance Display**: View your ETH balance in real-time
+- 📤 **Send Transactions**: Send ETH to any Ethereum address
+- 🎨 **Modern UI**: Beautiful, responsive design with dark mode support
+- 🔄 **Auto-refresh**: Automatic balance updates and wallet connection management
+
+## Tech Stack
+
+- **Next.js 16** - React framework with App Router
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first styling
+- **ethers.js v6** - Ethereum wallet interaction
+- **Telegram Web App SDK** - Telegram authentication integration
+- **@twa-dev/sdk** - Telegram Web App SDK wrapper
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ and npm/yarn/pnpm
+- A Web3 wallet (MetaMask recommended) installed in your browser
+- For Telegram integration: A Telegram bot configured as a Web App (optional for local development)
+
+### Installation
+
+1. Clone the repository and install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+2. Run the development server:
 
 ```bash
 npm run dev
@@ -10,27 +48,112 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Development Mode (Outside Telegram)
 
-## Learn More
+When running locally outside of Telegram, the app includes a demo mode:
 
-To learn more about Next.js, take a look at the following resources:
+1. Click "Sign in with Telegram" to create a demo user
+2. Click "Connect Wallet" to connect your MetaMask or other Web3 wallet
+3. View your ETH balance and send transactions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Telegram Web App Mode
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To use this app as a Telegram Web App:
 
-## Deploy on Vercel
+1. Create a Telegram bot using [@BotFather](https://t.me/botfather)
+2. Set up your bot as a Web App:
+   ```
+   /newapp
+   ```
+3. Configure your Web App with your deployed URL
+4. Deploy this app to a hosting service (Vercel, Netlify, etc.)
+5. Users can access your app through Telegram
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+├── app/
+│   ├── components/
+│   │   ├── AuthForm.tsx          # Telegram sign-in form
+│   │   └── WalletDashboard.tsx   # Main wallet interface
+│   ├── contexts/
+│   │   ├── TelegramContext.tsx   # Telegram auth state management
+│   │   └── WalletContext.tsx     # Ethereum wallet state management
+│   ├── layout.tsx                # Root layout with providers
+│   ├── page.tsx                  # Main page (router)
+│   └── globals.css               # Global styles
+├── public/                       # Static assets
+└── package.json                  # Dependencies
+```
+
+## Features Explained
+
+### Telegram Authentication
+
+The app uses Telegram's Web App SDK to authenticate users. When opened within Telegram, user information is automatically available. For development/testing outside Telegram, a demo mode is available.
+
+### Wallet Connection
+
+The app supports any Web3 wallet that injects the `ethereum` object into the browser (MetaMask, Coinbase Wallet, etc.). Once connected, users can:
+- View their ETH balance
+- Send ETH transactions
+- Disconnect their wallet
+
+### Security Notes
+
+- Always verify transaction details before confirming
+- The app uses browser localStorage for session persistence (not recommended for production)
+- For production, implement proper backend authentication and session management
+- Never share your private keys or seed phrases
+
+## Building for Production
+
+```bash
+npm run build
+npm start
+```
+
+## Environment Variables
+
+Currently, no environment variables are required for basic functionality. For production deployment with Telegram:
+
+- Ensure your app URL is configured in your Telegram bot settings
+- Consider adding API keys for enhanced security features
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Import your repository in Vercel
+3. Deploy automatically
+
+### Other Platforms
+
+The app can be deployed to any platform that supports Next.js:
+- Netlify
+- Railway
+- AWS Amplify
+- Self-hosted servers
+
+## Contributing
+
+Feel free to submit issues and enhancement requests!
+
+## License
+
+MIT License - feel free to use this project for your own purposes.
+
+## Notes
+
+- This is a demonstration application
+- For production use, implement proper backend authentication
+- Add error handling and transaction confirmation dialogs
+- Consider adding transaction history
+- Implement proper session management with secure tokens
